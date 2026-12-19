@@ -1,0 +1,20 @@
+#!/bin/sh
+# The host's side of wormhole.bix.computer. Files: use ~/Downloads/wormhole directly.
+#   wormhole list            what is in there, with ids
+#   wormhole read <id>       print a paste
+#   wormhole text [words]    send text to the page (from stdin without words)
+set -eu
+c=${WORMHOLE_CONTAINER:-apps-wormhole-1}
+
+usage() { sed -n '3,5s/^#  *//p' "$0" >&2; exit 2; }
+
+case "${1-}" in
+  list) [ $# -eq 1 ] || usage; exec docker exec "$c" python cli.py list ;;
+  read) [ $# -eq 2 ] || usage; exec docker exec "$c" python cli.py read "$2" ;;
+  text)
+    shift
+    # Always over stdin: docker records the arguments of an exec.
+    if [ $# -gt 0 ]; then printf '%s' "$*" | docker exec -i "$c" python cli.py text
+    else exec docker exec -i "$c" python cli.py text; fi ;;
+  *) usage ;;
+esac
