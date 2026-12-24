@@ -1,146 +1,58 @@
-:root {
-  --bg: var(--bix-bg, #1e1e2e);
-  --sunk: var(--bix-bg-sunken, #181825);
-  --deep: var(--bix-bg-deep, #11111b);
-  --line: var(--bix-border, #313244);
-  --bar: var(--bix-border-strong, #45475a);
-  --edge: var(--ctp-overlay0, #6c7086);
-  --text: var(--bix-text, #cdd6f4);
-  --soft: var(--bix-text-soft, #a6adc8);
-  --dim: var(--ctp-overlay2, #9399b2);
-  --accent: var(--bix-accent, #fab387);
-  --on-accent: var(--bix-on-accent, #11111b);
-  --side: 28px;
-}
-*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+/* Page chrome, type and controls come from bix.css (the page kit). This file only
+   lays out Wormhole's own parts: the hole, the two sides and their rows. */
 [hidden] { display: none !important; }
-body {
-  margin: 0;
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--text);
-  font: 15px/1.45 var(--bix-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
-  -webkit-font-smoothing: antialiased;
-  scrollbar-width: thin;
-}
-a { color: inherit; }
-button, textarea { font: inherit; color: inherit; }
-:focus-visible, label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { line-height: 1.45; }
+:focus-visible, label:has(:focus-visible) { outline: 2px solid var(--bix-accent, #fab387); outline-offset: 2px; }
 
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px 24px;
-  padding: calc(20px + env(safe-area-inset-top)) calc(var(--side) + env(safe-area-inset-right)) 16px calc(var(--side) + env(safe-area-inset-left));
-}
-.title { flex: 1 1 220px; }
-.bix-site { font-size: 13.5px; color: var(--dim); }
-.bix-site a { display: inline-block; padding: 14px 0; margin: -14px 0; text-decoration: none; }
-.bix-site .sep { margin: 0 .5em; color: inherit; }
-h1, h2 { margin: 0; font-size: 34px; font-weight: 300; letter-spacing: -.035em; line-height: 1.1; }
-h1 { margin-top: 4px; line-height: 1.08; }
-.bix-dot { font-style: normal; color: var(--accent); }
-.go {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 500;
-  cursor: pointer;
-}
+.go { position: relative; }
 .go input { position: absolute; width: 1px; height: 1px; opacity: 0; font-size: 16px; }
 
-main { flex: 1; overflow: hidden auto; scrollbar-color: var(--bar) transparent; }
-.hole { position: relative; margin-bottom: 22px; }
+/* The hole is the drop zone's picture: it runs edge to edge under the head. */
+.hole {
+  position: relative;
+  margin: 0 calc(-1 * max(var(--bix-gutter, 16px), env(safe-area-inset-right))) 22px calc(-1 * max(var(--bix-gutter, 16px), env(safe-area-inset-left)));
+}
 .hole svg { display: block; width: 100%; height: auto; min-height: 120px; }
-.hole g { stroke: var(--edge); }
-.hole circle { fill: var(--deep); }
-.dragging .hole g { stroke: var(--accent); }
+.hole g { stroke: var(--bix-text-faint, #6c7086); }
+.hole circle { fill: var(--bix-bg-deep, #11111b); }
+.dragging .hole g { stroke: var(--bix-accent, #fab387); }
 .ask {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 120px;
-  text-align: center;
-  font-size: 19px;
-  font-weight: 300;
-  line-height: 1.2;
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 120px; text-align: center; font-size: 19px; font-weight: 300; line-height: 1.2;
 }
-.notice { margin: 0 var(--side) 16px; }
-.sides {
-  display: flex;
-  gap: 28px 56px;
-  padding: 0 calc(var(--side) + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(var(--side) + env(safe-area-inset-left));
-}
-.sides > section { flex: 1; }
-.sub { margin: 0; color: var(--soft); font-size: 14px; }
-h2 + .sub { padding-bottom: 10px; }
-.empty { padding-top: 22px; }
+.notice { margin: 0 0 16px; }
 
-textarea {
-  display: block;
-  width: 100%;
-  height: 48px;
-  margin: 4px 0 8px;
-  padding: 11px 12px;
-  resize: none;
-  font-size: 16px;
-  background: var(--sunk);
-  border: 1px solid var(--edge);
-  border-radius: 6px;
-}
+.sides { display: flex; flex-direction: column; gap: 28px 56px; }
+.sides > section { min-width: 0; }
+.sides .bix-h2 { margin: 0; }
+.sub { margin: 0; color: var(--bix-text-soft, #a6adc8); font-size: 14px; }
+.bix-h2 + .sub { padding-bottom: 10px; }
+
+textarea.bix-input { display: block; height: 48px; min-height: 48px; margin: 4px 0 8px; padding: 11px 12px; resize: none; }
 textarea:focus-visible { outline-offset: -2px; }
-textarea::placeholder { color: var(--dim); opacity: 1; }
 #send { margin-bottom: 8px; }
 
-ul { list-style: none; margin: 0; padding: 0; }
+/* Rows: hairline-divided, as .bix-list. */
+#redshift, #blueshift { list-style: none; margin: 0; padding: 0; }
 .row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  text-align: left;
-  text-decoration: none;
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--bix-tap, 44px);
+  padding: 10px 0; border: 0; border-bottom: 1px solid var(--bix-border, #313244);
+  background: none; color: inherit; font: inherit; text-align: left; text-decoration: none;
 }
 .row:focus-visible { outline-offset: -2px; }
 button.row { cursor: pointer; }
-.what { flex: 1; }
+.what { flex: 1; min-width: 0; }
 .name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
-a.row .name, button.row .name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .22em; }
-a.row:hover .name, button.row:hover .name { color: var(--accent); }
+a.row .name, button.row .name { text-decoration: underline; text-decoration-color: var(--bix-accent, #fab387); text-underline-offset: .22em; }
+a.row:hover .name, button.row:hover .name { color: var(--bix-accent, #fab387); }
 .row .sub { display: block; }
-.track { display: block; height: 3px; margin-top: 6px; background: var(--bar); }
-.fill { display: block; height: 3px; width: 0; background: var(--accent); }
-.again {
-  flex: none;
-  min-height: 44px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: .2em;
-}
+.track { display: block; height: 3px; margin-top: 6px; background: var(--bix-border-strong, #45475a); }
+.fill { display: block; height: 3px; width: 0; background: var(--bix-accent, #fab387); }
+.again { flex: none; }
 
-@media (max-width: 900px) {
-  .ask { display: none; }
-  .sides { flex-direction: column; }
-  .sides > section { flex: none; width: 100%; }
+.ask { display: none; }
+@media (min-width: 900px) {
+  .ask { display: block; }
+  .sides { flex-direction: row; }
+  .sides > section { flex: 1; }
 }
