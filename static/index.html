@@ -10,15 +10,14 @@
 <link rel="icon" type="image/svg+xml" href="https://bix.computer/favicon.svg">
 <script type="module" src="/static/app.js"></script>
 </head>
-<body>
-<header>
-  <div class="title">
-    <div class="bix-site"><a href="https://bix.computer/">bix.computer</a><span class="sep">/</span>wormhole</div>
-    <h1 class="bix-title">Wormhole<i class="bix-dot">.</i></h1>
-  </div>
-  <label class="go">Choose files<input id="choose" type="file" multiple></label>
+<body class="bix-app">
+<div class="bix-page">
+<header class="bix-head">
+  <nav class="bix-site" aria-label="Breadcrumb"><a href="https://bix.computer/">bix.computer</a><span class="sep">/</span><span aria-current="page">wormhole</span></nav>
+  <div class="bix-actions"><label class="bix-button go">Choose files<input id="choose" type="file" multiple></label></div>
 </header>
-<main>
+<h1 class="bix-title bix-h1">Wormhole<i class="bix-dot">.</i></h1>
+<main class="bix-main wide">
   <div class="hole">
     <svg preserveAspectRatio="xMidYMid slice" viewBox="0 35 1280 260" aria-hidden="true">
       <g fill="none" stroke-width="1.5">
@@ -49,26 +48,27 @@
     </svg>
     <div class="ask" id="ask">Drop files anywhere</div>
   </div>
-  <p class="notice" id="notice" role="status" hidden></p>
+  <p class="bix-notice notice" id="notice" role="status" hidden></p>
   <div class="sides">
     <section aria-labelledby="redshift-title">
-      <h2 id="redshift-title">Redshift</h2>
+      <h2 class="bix-h2" id="redshift-title">Redshift</h2>
       <div class="sub">To the HTPC</div>
       <form id="paste">
-        <textarea id="text" aria-label="Paste text or a link" placeholder="Paste text or a link" autocomplete="off" spellcheck="false"></textarea>
-        <button class="go" id="send" hidden>Send</button>
+        <textarea class="bix-input" id="text" aria-label="Paste text or a link" placeholder="Paste text or a link" autocomplete="off" spellcheck="false"></textarea>
+        <button class="bix-button ghost" id="send" hidden>Send</button>
         <p class="sub" id="paste-error" role="alert" hidden></p>
       </form>
       <ul id="redshift"></ul>
-      <p class="sub empty" id="redshift-empty" hidden>Nothing yet.</p>
+      <p class="bix-empty" id="redshift-empty" hidden>Nothing yet.</p>
     </section>
     <section aria-labelledby="blueshift-title">
-      <h2 id="blueshift-title">Blueshift</h2>
+      <h2 class="bix-h2" id="blueshift-title">Blueshift</h2>
       <div class="sub">From the HTPC</div>
       <ul id="blueshift"></ul>
-      <p class="sub empty" id="blueshift-empty" hidden>Nothing yet.</p>
+      <p class="bix-empty" id="blueshift-empty" hidden>Nothing yet.</p>
     </section>
   </div>
 </main>
+</div>
 </body>
 </html>

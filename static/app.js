@@ -148,7 +148,7 @@ function uploadRow(u) {
     parts.fill = make("span", "fill");
     parts.track.append(parts.fill);
     parts.what.append(parts.track);
-    parts.again = make("button", "again", "Try again");
+    parts.again = make("button", "again bix-button ghost small", "Try again");
     parts.again.type = "button";
     parts.again.setAttribute("aria-label", `Try again: ${u.file.name}`);
     parts.again.addEventListener("click", () => { u.state = "waiting"; u.error = ""; render(); work(); });
